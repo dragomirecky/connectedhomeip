@@ -133,7 +133,9 @@ if(CONFIG_CHIP)
     endif()
 
     if(CONFIG_CHIP_WIFI)
-        matter_add_gn_arg_string("chip_mdns" "minimal")
+        # Ulliso: on Wi-Fi the platform's DNS-SD (src/platform/Zephyr/DnssdImpl.cpp, on Zephyr's own mDNS
+        # responder), which the application compiles; the minimal responder would be a second one on the port.
+        matter_add_gn_arg_string("chip_mdns" "platform")
     elseif(CONFIG_CHIP_ETHERNET)
         matter_add_gn_arg_string("chip_mdns" "minimal")
     elseif(CONFIG_OPENTHREAD)
