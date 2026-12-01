@@ -20,7 +20,11 @@
 
 if CHIP
 
-rsource "../../nxp/chip-module/Kconfig.defaults"
+# Ulliso: not read. From v1.6 this line gives every NXP build the defaults of NXP's own examples
+# (wpa_supplicant and a DNS resolver selected by CHIP_WIFI, smaller driver and Bluetooth stacks, another
+# scheduler, a UART log backend, a factory reset that erases all settings, and more), which a product that
+# set its own values on v1.5 would take without knowing. What Matter on PSA needs of them, the product names.
+# rsource "../../nxp/chip-module/Kconfig.defaults"
 
 # disable synchronous printk to avoid blocking IRQs which
 # may affect time sensitive components
